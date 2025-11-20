@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Sederhana</title>
+    <link rel="stylesheet" href="stylecontac.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Hubungi Saya</h2>
+        <p>Silakan kirim pesan melalui form di bawah ini.</p>
+
+        <form id="contactForm">
+            <label>Nama</label>
+            <input type="text" id="name" placeholder="Masukkan nama" required>
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Masukkan email" required>
+
+            <label>Pesan</label>
+            <textarea id="message" placeholder="Tulis pesan kamu..." required></textarea>
+
+            <button type="submit">Kirim</button>
+        </form>
+
+        <p id="status"></p>
+    </div>
+
+    <script src="scripcontact.js"></script>
+</body>
+</html>

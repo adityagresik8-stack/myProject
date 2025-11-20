@@ -1,0 +1,109 @@
+html, body {
+    margin: 0px;
+    padding: 0px;
+    font-size: 16px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+}
+.wrapper {
+    width: 1024px;
+    margin: auto;
+    padding: 20px 0px 20px 0px;
+}
+nav {
+    background-color: #112D4E;
+    color: #fff;
+}
+nav > .wrapper {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    align-items: center;
+}
+.menu {
+    width: 50%;
+}
+.menu > ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0px;
+    padding: 0px;
+    justify-content: space-between;
+}
+.menu > ul > li > a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+.logo > img {
+    height: 60px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+}
+.slider-container .slider-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.slider-container .slider-item {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    position: absolute;
+}
+.slider-container .slider-item[data-show="hidden"] {
+    z-index: -1;
+}
+.slider-item .slider-content {
+    position: absolute;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+.slider-content .slider-description {
+    width: 50ch;
+}
+.slider-content .slider-action {
+    color: white;
+    border: 1px solid white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    letter-spacing: 2px;
+    margin-top: 1rem;
+    width: fit-content;
+    position: relative;
+    isolation: isolate;
+    transition: all 500ms;
+}
+.slider-content .slider-title {
+    font-size: 3rem;
+}
+.slider-container .slider-item::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-image: linear-gradient(to top, rgb(35, 35, 35), transparent);
+}
+.slider-content .slider-action::before {
+    content: '';
+    background-color: rgb(255, 255, 255);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 0;
+    transition: all 500ms;
+}
+.slider-content .slider-action:hover {
+    color: black;
+}
+.slider-content .slider-action:hover::before {
+    width: 100%;
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rekomendasi Jurusan SMA/SMK/MA untuk Siswa SMP</title>
+  <meta name="description" content="Bantu siswa SMP menemukan jalur SMA/SMK/MA & jurusan yang sesuai." />
+  <link rel="stylesheet" href="styleproject.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header container">
+      <a class="brand" href="index.html">
+        <!-- Inline SVG logo -->
+        <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="false">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="1">
+              <stop offset="0" stop-color="#4A6CF7"/>
+              <stop offset="1" stop-color="#7C5CFF"/>
+            </linearGradient>
+          </defs>
+          <rect rx="10" width="64" height="64" fill="url(#lg)"/>
+          <path d="M16 28 L32 18 L48 28 L32 36 Z" fill="#fff" opacity="0.95"/>
+          <path d="M22 36 L22 46 C22 48 24 50 26 50 L38 50 C40 50 42 48 42 46 L42 36" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Rekomendasi Jurusan & Arah Pendidikan</span>
+      </a>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn small" aria-pressed="false">Dark</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Landing -->
+      <section id="landing" class="card hero">
+        <div class="hero-left">
+          <h1>Rekomendasi Jurusan <small>untuk Siswa SMP</small></h1>
+          <p class="muted">Temukan apakah kamu lebih cocok lanjut ke <strong>SMA</strong>, <strong>SMK</strong>, atau <strong>MA</strong> — dan jurusan apa yang pas berdasarkan minat, bakat, dan kebiasaan belajarmu.</p>
+
+          <label class="input-label">
+            Nama Siswa
+            <input id="studentNameInput" type="text" placeholder="Masukkan nama siswa..." />
+          </label>
+
+          <div class="cta-row">
+            <button id="startBtn" class="btn">Mulai Tes</button>
+            <button id="loadLast" class="btn outline">Muat Hasil Terakhir</button>
+          </div>
+
+          <p class="muted small">Tes singkat ~12 pertanyaan. Hasil bisa disimpan, dicetak, atau dikonsultasikan ke wali/guru BK.</p>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="hero-card">🎒📘</div>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quizSection" class="card hidden">
+        <div class="quiz-header">
+          <div>
+            <h2>Tes Rekomendasi</h2>
+            <p id="studentNameLabel" class="muted"></p>
+            <p id="modeLabel" class="muted small">Mode: SMP → SMA/SMK/MA</p>
+          </div>
+          <p id="progressText">Pertanyaan 1 / 12</p>
+        </div>
+
+        <form id="quizForm" class="quiz-form" autocomplete="off" novalidate>
+          <div id="questionCard" class="question-card"></div>
+
+          <div class="nav-row">
+            <button type="button" id="prevBtn" class="btn outline">Sebelumnya</button>
+            <button type="button" id="nextBtn" class="btn">Berikutnya</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Result -->
+      <section id="resultSection" class="card hidden">
+        <h2 id="resultTitle">Hasil Rekomendasi</h2>
+        <div id="resultContent"></div>
+
+        <div class="result-actions">
+          <button id="retryBtn" class="btn outline">Ulangi Tes</button>
+          <button id="saveBtn" class="btn">Simpan Hasil</button>
+          <button id="printBtn" class="btn">Export / Print</button>
+        </div>
+
+        <hr />
+
+        <div class="contact-card">
+          <h3>Butuh konsultasi lebih lanjut?</h3>
+          <p>Isi form di bawah untuk dihubungi konselor pendidikan (simulasi).</p>
+          <form id="contactForm" class="contact-form" novalidate>
+            <input id="contactName" placeholder="Nama" />
+            <input id="contactEmail" type="email" placeholder="Email" />
+            <textarea id="contactMsg" rows="3" placeholder="Pesan (opsional)"></textarea>
+            <div class="contact-actions">
+              <button type="submit" class="btn">Kirim</button>
+            </div>
+            <p id="contactStatus" class="muted"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <small>© <span id="year"></span> Rekomendasi Pendidikan — dibuat untuk siswa SMP</small>
+    </footer>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
